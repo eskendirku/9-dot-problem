@@ -1,0 +1,118 @@
+/* Style for Nine Dots Cognitive Experiment */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #1f2937;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Custom class for full height/width drawing boards */
+canvas {
+  touch-action: none;
+  display: block;
+}
+
+/* Font styles */
+.font-sans-custom {
+  font-family: var(--font-sans);
+}
+
+.font-mono-custom {
+  font-family: var(--font-mono);
+}
+
+.font-display-custom {
+  font-family: var(--font-display);
+}
+
+/* Custom slider thumb styles for sleek aesthetic */
+input[type="range"] {
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 9999px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563eb;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].accent-red::-webkit-slider-thumb {
+  background: #dc2626;
+}
+
+input[type="range"].accent-purple::-webkit-slider-thumb {
+  background: #7c3aed;
+}
+
+/* Grid drawing background details */
+.grid-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-image: 
+    linear-gradient(to right, #9ca3af 1px, transparent 1px),
+    linear-gradient(to bottom, #9ca3af 1px, transparent 1px);
+  background-size: 58px 58px; /* half spacing: 116 / 2 */
+}
+
+.grid-overlay-major {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: 
+    linear-gradient(to right, #4b5563 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, #4b5563 1.5px, transparent 1.5px);
+  background-size: 116px 116px; /* full spacing */
+}
+
+/* Custom fade animation for overlays */
+.fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Cursor hidden helper when experimental mode requires customized brush pointer */
+.cursor-none-custom {
+  cursor: none !important;
+}
+
+/* Custom fullscreen banner overlay ask */
+.fullscreen-banner {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
